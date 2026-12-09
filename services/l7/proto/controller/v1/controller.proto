@@ -1,0 +1,92 @@
+
+
+syntax = "proto3";
+
+package controller.v1;
+
+service Controller {
+
+  rpc GetStatus(GetStatusRequest) returns (ArmStatus);
+
+  rpc Move(MoveRequest) returns (CommandResult);
+
+  rpc Home(HomeRequest) returns (CommandResult);
+
+  rpc SetGripper(SetGripperRequest) returns (CommandResult);
+
+  rpc StopAll(StopAllRequest) returns (CommandResult);
+
+  rpc SubmitJob(SubmitJobRequest) returns (SubmitJobReply);
+
+  rpc RunJob(RunJobRequest) returns (CommandResult);
+
+  rpc LoadJobCard(LoadJobCardRequest) returns (JobCard);
+
+  rpc GetDiagnostics(GetDiagnosticsRequest) returns (Diagnostics);
+
+  rpc SetLed(SetLedRequest) returns (CommandResult);
+}
+
+message GetStatusRequest {}
+
+message ArmStatus {
+  double base_deg = 1;
+  double shoulder_deg = 2;
+  double elbow_deg = 3;
+  double wrist_deg = 4;
+  double claw_percent = 5;
+}
+
+message MoveRequest {
+  optional double base_deg = 1;
+  optional double shoulder_deg = 2;
+  optional double elbow_deg = 3;
+  optional double wrist_deg = 4;
+  bool relative = 5;
+}
+
+message CommandResult {
+  bool ok = 1;
+  string detail = 2;
+}
+
+message HomeRequest {}
+message StopAllRequest {}
+
+message SetGripperRequest {
+  double percent = 1;
+}
+
+message SubmitJobRequest {
+
+  uint64 job_id = 1;
+  bytes gcode = 2;
+}
+
+message SubmitJobReply {
+  bool accepted = 1;
+
+  string reason = 2;
+}
+
+message RunJobRequest {
+  uint64 job_id = 1;
+}
+
+message LoadJobCardRequest {
+  string card_url = 1;
+}
+
+message JobCard {
+  string name = 1;
+  bytes raw = 2;
+}
+
+message GetDiagnosticsRequest {}
+message Diagnostics {
+  repeated string lines = 1;
+}
+
+message SetLedRequest {
+  string color = 1;
+}

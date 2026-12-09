@@ -1,0 +1,47 @@
+
+
+syntax = "proto3";
+
+package controller.v1.maint;
+
+service MaintenanceApi {
+
+  rpc SetJobAnnotation(SetJobAnnotationRequest) returns (CommandResult);
+
+  rpc GetJobInfo(GetJobInfoRequest) returns (JobInfo);
+
+  rpc ListJobs(ListJobsRequest) returns (JobList);
+}
+
+message SetJobAnnotationRequest {
+  uint64 job_id = 1;
+  bytes note = 2;
+}
+
+message GetJobInfoRequest {
+  uint64 job_id = 1;
+}
+
+message JobInfo {
+  uint64 job_id = 1;
+  string annotation = 2;
+  bool approved = 3;
+  uint64 gcode_len = 4;
+}
+
+message ListJobsRequest {}
+
+message JobEntry {
+  uint64 job_id = 1;
+  bool approved = 2;
+  uint64 gcode_len = 3;
+}
+
+message JobList {
+  repeated JobEntry entries = 1;
+}
+
+message CommandResult {
+  bool ok = 1;
+  string detail = 2;
+}

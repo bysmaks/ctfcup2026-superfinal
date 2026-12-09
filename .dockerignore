@@ -1,0 +1,7 @@
+# Корневой контекст сборки (cellgw): секреты и тяжёлые артефакты не отправляются в builder
+secrets/
+.git/
+deploy/bundle/
+**/.venv/
+**/__pycache__/
+**/node_modules/

@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package dummy;
+
+option go_package = "ctfcup26/l6/dummy/dummypb";
+
+
+service Echo {
+  rpc Echo (EchoRequest) returns (EchoResponse);
+}
+
+
+service Info {
+  rpc Info (InfoRequest) returns (InfoResponse);
+}
+
+message EchoRequest {
+  string text = 1;
+}
+
+message EchoResponse {
+  string reply = 1;
+}
+
+message InfoRequest {}
+
+message InfoResponse {
+  string backend = 1;
+  string core = 2;
+  string note = 3;
+}

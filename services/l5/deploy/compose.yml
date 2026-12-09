@@ -1,0 +1,15 @@
+services:
+  l5:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    container_name: l5
+    networks:
+      - challenge
+    env_file:
+      - .env
+
+networks:
+  challenge:
+    external: true

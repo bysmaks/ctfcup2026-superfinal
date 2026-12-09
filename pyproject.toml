@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    # Документация проекта на русском — кириллица не «ambiguous».
+    "RUF001", "RUF002", "RUF003",
+    # конфликтуют с форматтером
+    "COM812", "ISC001",
+    "CPY001",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# В скриптах стенда допустимы принты (это их назначение) и локальные импорты.
+"sim/*.py" = ["T201", "D", "C901", "TRY003", "EM101", "EM102", "PLR0911", "PLR0912", "S104"]
+"solver/*.py" = ["PLR2004", "T201", "PLC0415", "PLR0915", "ANN401", "BLE001", "TRY300", "ANN", "D", "TRY003", "EM101", "EM102", "SIM115", "EXE001", "S607", "S603", "PTH", "INP001"]

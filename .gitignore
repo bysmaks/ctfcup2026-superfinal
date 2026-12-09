@@ -1,0 +1,24 @@
+# Секреты (не коммитить!)
+secrets/
+*.env
+
+# Сборка и бинарники
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+services/*/bin/
+services/*/deploy/.env
+solver/out/
+*.gz
+uv.lock
+
+# IDE / OS
+.DS_Store
+.idea/
+
+# Python tooling
+.ruff_cache/
+
+# архивы раздатки собираются из каталогов
+public/l1-l2/*.zip

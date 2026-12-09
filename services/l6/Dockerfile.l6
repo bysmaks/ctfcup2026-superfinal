@@ -1,0 +1,14 @@
+# l6 — one binary, both modes (proxy + the player handout connect client).
+# Built UNSTRIPPED (no -ldflags "-s -w", DWARF kept): GoReSym / IDA / Ghidra
+# must recover function names and types — reversing is the intended path.
+FROM golang:1.26 AS build
+ARG TARGETARCH
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build -o /out/l6 ./cmd/l6
+
+FROM scratch
+COPY --from=build /out/l6 /l6
+ENTRYPOINT ["/l6", "proxy"]

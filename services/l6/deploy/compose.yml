@@ -1,0 +1,30 @@
+services:
+  l6:
+    build:
+      context: ..
+      dockerfile: Dockerfile.l6
+    restart: unless-stopped
+    container_name: l6
+    networks:
+      challenge:
+        aliases:
+          - l6
+    env_file:
+      - .env
+  dummy:
+    build:
+      context: ..
+      dockerfile: Dockerfile.dummy
+    restart: unless-stopped
+    container_name: dummy
+    networks:
+      challenge:
+        aliases:
+          - dummy
+    environment:
+      DUMMY_NAME: dummy
+      DUMMY_CORE: l7:50051
+
+networks:
+  challenge:
+    external: true

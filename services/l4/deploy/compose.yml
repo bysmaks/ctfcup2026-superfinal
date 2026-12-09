@@ -1,0 +1,18 @@
+services:
+  cellgw:
+    build:
+      context: ../..
+      dockerfile: services/l4/deploy/Dockerfile
+    restart: unless-stopped
+    container_name: cellgw
+    networks:
+      challenge:
+        aliases:
+          - cellgw
+    env_file:
+      - ../../services/l3/deploy/.env
+      - ../../services/l4/deploy/.env
+
+networks:
+  challenge:
+    external: true
